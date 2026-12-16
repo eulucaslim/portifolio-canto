@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Raleway } from "next/font/google";
+import { site } from "./data/site";
 import { themeInitScript } from "./lib/theme";
 import "./globals.css";
 
@@ -16,7 +17,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lucas Lima — Software Developer",
+  title: `${site.name} — Software Developer`,
   description:
     "Desenvolvimento Full Stack com Python, Java e JavaScript/TypeScript, criando soluções escaláveis e com boas práticas de desenvolvimento.",
   icons: {

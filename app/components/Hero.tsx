@@ -1,3 +1,4 @@
+import { site } from "../data/site";
 import Icon from "./Icon";
 import Portrait from "./Portrait";
 
@@ -10,7 +11,7 @@ export default function Hero() {
       <div className="flex min-w-0 flex-[1_1_440px] flex-col">
         <p className="flex items-center gap-2.5 font-mono text-[13px] tracking-[0.06em] text-muted uppercase">
           <span aria-hidden="true" className="size-2 shrink-0 bg-foreground" />
-          Olá, me chamo Lucas Canto
+          Olá, me chamo {site.name}
         </p>
         <h1 className="mt-6 text-[clamp(min(56px,14.4vw),8vw,104px)] leading-[0.95] font-bold tracking-[-0.035em]">
           Software
@@ -42,7 +43,7 @@ export default function Hero() {
         </div>
       </div>
       <div className="min-w-0 flex-[1_1_400px]">
-        <Portrait src="/profile.jpeg" alt="Foto de Lucas Lima" />
+        <Portrait src="/profile.jpeg" alt={`Foto de ${site.name}`} />
       </div>
     </section>
   );
