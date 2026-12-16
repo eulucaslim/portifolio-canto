@@ -1,16 +1,16 @@
 # ── Stage 1: Install dependencies ──
 FROM node:22-alpine AS deps
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --ignore-scripts && \
-    pnpm rebuild sharp unrs-resolver
+RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# sharp e unrs-resolver já trazem binários prontos, então não precisam de scripts.
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
 # ── Stage 2: Build ──
 FROM node:22-alpine AS builder
 WORKDIR /app
 ENV CI=true
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ARG NEXT_PUBLIC_API_URL

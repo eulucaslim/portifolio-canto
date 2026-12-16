@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
-import { Raleway } from "next/font/google";
+import { IBM_Plex_Mono, Raleway } from "next/font/google";
+import { themeInitScript } from "./lib/theme";
 import "./globals.css";
 
-
 const raleway = Raleway({
-  weight: ['400', '700'], 
-  subsets: ['latin'],
-  variable: '--font-barlow-condensed',
-})
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-raleway",
+});
+
+const plexMono = IBM_Plex_Mono({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-plex-mono",
+});
+
 export const metadata: Metadata = {
-  title: "Portifólio - Lucas de Lima Canto",
-  description: "Criado por Canto",
+  title: "Lucas Lima — Software Developer",
+  description:
+    "Desenvolvimento Full Stack com Python, Java e JavaScript/TypeScript, criando soluções escaláveis e com boas práticas de desenvolvimento.",
   icons: {
-    icon: '/icon.png'
-  }
+    icon: "/icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -23,10 +31,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${raleway.variable} h-full antialiased`}
+      lang="pt-BR"
+      className={`${raleway.variable} ${plexMono.variable} antialiased`}
+      // O script abaixo define data-theme antes da hidratação.
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,11 +1,21 @@
+import About from "./components/About";
+import Contact from "./components/Contact";
+import Experience from "./components/Experience";
 import Header from "./components/Header";
-import MainContent from "./components/MainContent";
+import Hero from "./components/Hero";
+import Projects from "./components/Projects";
 
 export default function Home() {
   return (
     <>
-      <Header/>
-      <MainContent/>
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
     </>
   );
 }
