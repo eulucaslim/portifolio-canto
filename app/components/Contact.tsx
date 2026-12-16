@@ -11,23 +11,24 @@ export default function Contact() {
           <h2 className="text-[clamp(40px,6vw,72px)] leading-none font-bold tracking-[-0.02em]">
             Vamos conversar?
           </h2>
-          {site.email && (
-            <p className="mt-6 text-xl leading-[1.6] break-words">
-              <a
-                href={`mailto:${site.email}`}
-                className="underline decoration-1 underline-offset-[6px]"
-              >
-                {site.email}
-              </a>
-            </p>
-          )}
+          <p className="mt-6 text-xl leading-[1.6] break-words">
+            <a
+              href={`mailto:${site.email}`}
+              className="underline decoration-1 underline-offset-[6px]"
+            >
+              {site.email}
+            </a>
+          </p>
         </div>
         <div className="flex flex-wrap gap-4">
-          {site.resume && (
-            <a href={site.resume} download className={`${pill} bg-background text-foreground`}>
-              Baixar currículo (PDF)
-            </a>
-          )}
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${pill} bg-background text-foreground`}
+          >
+            GitHub
+          </a>
           <a
             href={site.linkedin}
             target="_blank"
@@ -39,7 +40,7 @@ export default function Contact() {
         </div>
       </div>
       <footer className="border-t border-muted">
-        <p className="container-page py-6 text-sm">© 2026 Lucas Lima · eulucaslim.com.br</p>
+        <p className="container-page py-6 text-sm">© 2026 {site.name} · eulucaslim.com.br</p>
       </footer>
     </section>
   );
